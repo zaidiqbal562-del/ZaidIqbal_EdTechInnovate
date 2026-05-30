@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Api;
 
+use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Services\PaymentGatewayService;
-use Illuminate\Http\Request;
 
 class PaymentController extends Controller
 {
@@ -15,9 +15,7 @@ class PaymentController extends Controller
         $this->paymentGatewayService = $paymentGatewayService;
     }
 
-    /**
-     * Create a payment request to add money.
-     */
+
     public function createPayment(Request $request)
     {
         try {
@@ -57,10 +55,7 @@ class PaymentController extends Controller
         }
     }
 
-    /**
-     * Payment gateway callback endpoint.
-     * This handles payment status updates and prevents duplicate processing.
-     */
+    
     public function paymentCallback(Request $request)
     {
         try {
@@ -93,9 +88,6 @@ class PaymentController extends Controller
         }
     }
 
-    /**
-     * Get payment status.
-     */
     public function getPaymentStatus(Request $request, string $callbackToken)
     {
         try {

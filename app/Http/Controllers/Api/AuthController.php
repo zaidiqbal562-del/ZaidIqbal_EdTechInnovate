@@ -2,17 +2,15 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
-    /**
-     * Register a new user.
-     */
+  
     public function register(Request $request)
     {
         try {
@@ -60,9 +58,7 @@ class AuthController extends Controller
         }
     }
 
-    /**
-     * Login user and return token.
-     */
+  
     public function login(Request $request)
     {
         try {
@@ -107,9 +103,7 @@ class AuthController extends Controller
         }
     }
 
-    /**
-     * Get authenticated user profile.
-     */
+
     public function profile(Request $request)
     {
         $user = $request->user();
@@ -127,9 +121,7 @@ class AuthController extends Controller
         ], 200);
     }
 
-    /**
-     * Update user profile.
-     */
+
     public function updateProfile(Request $request)
     {
         try {
@@ -165,9 +157,6 @@ class AuthController extends Controller
         }
     }
 
-    /**
-     * Logout user (revoke token).
-     */
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();

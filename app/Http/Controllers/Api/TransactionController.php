@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Api;
 
+use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Services\TransactionService;
-use Illuminate\Http\Request;
 
 class TransactionController extends Controller
 {
@@ -15,9 +15,7 @@ class TransactionController extends Controller
         $this->transactionService = $transactionService;
     }
 
-    /**
-     * Get paginated transaction history.
-     */
+
     public function history(Request $request)
     {
         try {
@@ -79,9 +77,7 @@ class TransactionController extends Controller
         }
     }
 
-    /**
-     * Get transaction summary.
-     */
+
     public function summary(Request $request)
     {
         try {
@@ -108,9 +104,6 @@ class TransactionController extends Controller
         }
     }
 
-    /**
-     * Get a specific transaction by reference ID.
-     */
     public function getByReference(Request $request, string $referenceId)
     {
         try {

@@ -2,26 +2,21 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Models\AdminUser;
 use App\Models\Transaction;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\Controller;
 
 class AdminController extends Controller
 {
-    /**
-     * Verify admin access.
-     */
+
     protected function verifyAdmin(Request $request): bool
     {
         return $request->user()->isAdmin();
     }
 
-    /**
-     * Get all users with their wallet information.
-     */
     public function getAllUsers(Request $request)
     {
         try {
@@ -72,9 +67,7 @@ class AdminController extends Controller
         }
     }
 
-    /**
-     * Get wallet balances for all users.
-     */
+
     public function getWalletBalances(Request $request)
     {
         try {
@@ -126,9 +119,7 @@ class AdminController extends Controller
         }
     }
 
-    /**
-     * Get top spenders.
-     */
+ 
     public function getTopSpenders(Request $request)
     {
         try {
@@ -178,9 +169,7 @@ class AdminController extends Controller
         }
     }
 
-    /**
-     * Get failed transactions.
-     */
+  
     public function getFailedTransactions(Request $request)
     {
         try {
@@ -291,9 +280,7 @@ class AdminController extends Controller
         }
     }
 
-    /**
-     * Promote a user to admin.
-     */
+
     public function promoteToAdmin(Request $request)
     {
         try {

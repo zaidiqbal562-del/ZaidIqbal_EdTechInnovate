@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
-use App\Services\WalletService;
 use Illuminate\Http\Request;
+use App\Services\WalletService;
+use App\Http\Controllers\Controller;
 
 class WalletController extends Controller
 {
@@ -15,9 +15,7 @@ class WalletController extends Controller
         $this->walletService = $walletService;
     }
 
-    /**
-     * Get wallet balance.
-     */
+
     public function getBalance(Request $request)
     {
         try {
@@ -44,9 +42,7 @@ class WalletController extends Controller
         }
     }
 
-    /**
-     * Add money to wallet.
-     */
+
     public function addMoney(Request $request)
     {
         try {
@@ -91,9 +87,7 @@ class WalletController extends Controller
         }
     }
 
-    /**
-     * Deduct money from wallet.
-     */
+
     public function deductMoney(Request $request)
     {
         try {

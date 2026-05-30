@@ -2,11 +2,11 @@
 
 namespace App\Services;
 
-use App\Models\Wallet;
+use Exception;
 use App\Models\User;
+use App\Models\Wallet;
 use App\Models\Transaction;
 use Illuminate\Support\Facades\DB;
-use Exception;
 
 class WalletService
 {

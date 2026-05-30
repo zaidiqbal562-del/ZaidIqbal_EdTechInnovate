@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Services\TransferService;
 use Illuminate\Http\Request;
+use App\Services\TransferService;
+use App\Http\Controllers\Controller;
 
 class TransferController extends Controller
 {
@@ -16,9 +16,7 @@ class TransferController extends Controller
         $this->transferService = $transferService;
     }
 
-    /**
-     * Transfer money to another user.
-     */
+
     public function transfer(Request $request)
     {
         try {
