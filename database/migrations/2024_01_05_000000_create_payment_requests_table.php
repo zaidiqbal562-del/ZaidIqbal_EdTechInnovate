@@ -1,0 +1,42 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('payment_requests', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->decimal('amount', 15, 2);
+            $table->enum('status', ['pending', 'success', 'failed'])->default('pending');
+            $table->string('payment_gateway_ref')->nullable()->unique();
+            $table->string('callback_token')->unique();
+            $table->integer('callback_count')->default(0);
+            $table->json('metadata')->nullable();
+            $table->foreignId('transaction_id')->nullable()->constrained('transactions')->onDelete('set null');
+            $table->timestamp('completed_at')->nullable();
+            $table->timestamps();
+            
+            // Indexes for efficient queries
+            $table->index('user_id');
+            $table->index('status');
+            $table->index('created_at');
+            $table->index(['user_id', 'status']);
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('payment_requests');
+    }
+};
